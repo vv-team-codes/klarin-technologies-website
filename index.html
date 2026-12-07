@@ -43,8 +43,8 @@ header.sticky .header-in{height:78px}
 header.sticky .logo svg{width:68px;height:68px}
 .logo:hover svg{transform:rotate(6deg) scale(1.04)}
 nav.main{display:flex;gap:8px}
-nav.main button{background:none;border:0;font-family:"Barlow",sans-serif;font-weight:600;font-size:17px;color:var(--ink);padding:10px 20px;position:relative}
-nav.main button::after{content:"";position:absolute;left:20px;right:20px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+nav.main button{background:none;border:0;font-family:"Barlow",sans-serif;font-weight:600;font-size:16.5px;color:var(--ink);padding:10px 13px;position:relative}
+nav.main button::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
 nav.main button:hover::after,nav.main button.active::after{transform:scaleX(1)}
 nav.main button.active{color:var(--gold)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;padding:10px}
@@ -281,13 +281,163 @@ footer::after{right:-90px;bottom:10px}
 .modal .x:hover{background:var(--gold);color:#fff;transform:rotate(90deg)}
 .field{margin-bottom:16px}
 .field label{display:block;font-family:"Barlow",sans-serif;font-weight:600;color:var(--ink);font-size:15px;margin-bottom:6px}
-.field input,.field select{width:100%;border:1.5px solid #ddd;border-radius:9px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;transition:border-color .25s,box-shadow .25s;min-height:48px}
-.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,154,38,.18)}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid #ddd;border-radius:9px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;transition:border-color .25s,box-shadow .25s;min-height:48px}
+.field textarea{min-height:132px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,154,38,.18)}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form-note{font-size:14px;color:#888;margin:12px 0 0}
+/* ---------- Inner pages ---------- */
+.page-hero{position:relative;background:radial-gradient(1000px 560px at 82% 30%,#8d877d 0%,#66635f 42%,#4c4c4c 78%);color:#fff;overflow:hidden;padding:92px 0 84px}
+.page-hero::after{content:"";position:absolute;right:-130px;top:-130px;width:430px;height:430px;border-radius:50%;border:2px dashed rgba(233,180,76,.55);animation:spin 52s linear infinite}
+.page-hero::before{content:"";position:absolute;right:36px;bottom:-190px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,205,105,.5),transparent 68%)}
+.page-hero .wrap{position:relative;z-index:1}
+.page-hero .eyebrow{margin-bottom:16px}
+.page-hero h1{color:#fff;font-weight:700;font-size:clamp(38px,5vw,64px);max-width:760px}
+.page-hero h1 .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold-2);font-size:1.18em}
+.page-hero p.lead{font-size:clamp(18px,2vw,22px);font-weight:300;max-width:640px;margin:22px 0 0;color:#f5f1e6}
+.sec-sub{text-align:center;max-width:680px;margin:-34px auto 48px;font-size:18px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.value-card{border-top:3px solid var(--gold);background:#fffdf7;box-shadow:0 14px 36px rgba(60,45,10,.09);padding:34px 26px;transition:transform .4s ease,box-shadow .4s ease}
+.value-card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(60,45,10,.16)}
+.value-card h3{color:var(--gold);font-size:23px;margin-bottom:10px}
+.value-card p{margin:0;font-size:16px}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:8px}
+.p-step{text-align:center;padding:0 14px;position:relative}
+.p-step::before{content:"";position:absolute;top:33px;left:-50%;width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--gold-2) 0 7px,transparent 7px 14px);z-index:0}
+.p-step:first-child::before{display:none}
+.p-step .num{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"Barlow",sans-serif;font-weight:700;font-size:24px;position:relative;z-index:1;transition:.4s}
+.p-step:hover .num{background:var(--gold);color:#fff;transform:translateY(-5px) scale(1.06)}
+.p-step h3{font-size:19px;margin-bottom:8px}
+.p-step p{margin:0;font-size:15px}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.leader{background:linear-gradient(135deg,#fbf0d7,#f6e7c6);border-radius:14px;padding:44px 38px;text-align:center;transition:transform .4s ease}
+.leader:hover{transform:translateY(-7px)}
+.leader .monogram{width:168px;margin-bottom:20px}
+.leader .monogram span{font-size:58px}
+.leader h3{font-size:27px;color:var(--gold)}
+.leader .role{font-size:15.5px;color:#555;margin:4px 0 14px}
+.leader p{margin:0 auto;max-width:440px;font-size:16px;color:#4c4c4c}
+.leader a{color:#b97f14;font-weight:600;display:inline-block;padding:6px 0 0}
+/* services page */
+.svc-detail{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;padding:58px 0;border-bottom:1px solid #f0e4c8}
+.svc-detail:last-of-type{border-bottom:0}
+.svc-detail .kicker{font-family:"Barlow",sans-serif;font-weight:700;letter-spacing:.16em;color:var(--gold);font-size:14px;text-transform:uppercase;margin:0 0 12px}
+.svc-detail h2{font-size:clamp(30px,3.4vw,44px);font-weight:700;margin-bottom:16px}
+.svc-detail h2 em{font-style:normal;color:var(--gold)}
+.svc-detail p{margin:0 0 16px;font-size:17.5px}
+.tick-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
+.tick-list li{padding-left:34px;position:relative;font-size:16.5px}
+.tick-list li::before{content:"\2713";position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--cream);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:700}
+.svc-art{border-radius:14px;min-height:360px;position:relative;overflow:hidden;background:radial-gradient(520px 340px at 78% 18%,#7d766a,#4c4c4c 72%);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:38px;box-shadow:var(--shadow)}
+.svc-art::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:2px dashed rgba(233,180,76,.6);animation:spin 44s linear infinite}
+.svc-art .big-ic{color:var(--gold-2);margin-bottom:auto;position:relative;z-index:1;animation:floaty 6s ease-in-out infinite}
+.svc-art h3{color:#fff;font-size:28px;position:relative;z-index:1}
+.svc-art p{color:#f2ede1;margin:8px 0 0;position:relative;z-index:1;font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{border:1.5px solid var(--gold-soft);background:#fffdf7;border-radius:999px;padding:10px 22px;font-family:"Barlow",sans-serif;font-weight:600;color:var(--ink);transition:.3s}
+.chip:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+/* testimonials */
+.testi{background:linear-gradient(180deg,#fffdf7,#fbf3df)}
+.t-shell{max-width:900px;margin:0 auto;position:relative}
+.t-viewport{overflow:hidden}
+.t-track{display:flex;transition:transform .8s cubic-bezier(.22,.85,.28,1);touch-action:pan-y}
+.t-slide{flex:0 0 100%;padding:8px 6px 20px}
+.t-card{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:52px 56px 44px;text-align:center;position:relative}
+.t-card .qmark{font-family:"Cormorant Garamond",serif;font-size:96px;line-height:.5;color:var(--gold-soft);display:block;margin:22px 0 6px}
+.t-card blockquote{margin:0;font-size:clamp(19px,2.2vw,23px);line-height:1.6;color:#3d3d3d;font-weight:300}
+.t-who{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}
+.t-ava{width:58px;height:58px;flex:none;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fffdf6,#f3e3bc);box-shadow:inset 0 0 0 2px rgba(217,154,38,.65);display:grid;place-items:center;font-family:"Barlow",sans-serif;font-weight:700;color:#8a6a1f;font-size:19px}
+.t-who b{font-family:"Barlow",sans-serif;color:var(--ink);font-size:18px;display:block;line-height:1.3}
+.t-who small{font-size:14.5px;color:#777}
+.t-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.t-arrow{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:#fff;color:var(--gold);font-size:20px;display:grid;place-items:center;transition:.3s;padding:0}
+.t-arrow:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
+.t-dots{display:flex;gap:4px}
+.t-dots button{width:32px;height:36px;border:0;background:none;display:grid;place-items:center;padding:0}
+.t-dots button i{width:9px;height:9px;border-radius:50%;background:#e3d3ab;transition:.3s;display:block}
+.t-dots button.active i{background:var(--gold);transform:scale(1.45)}
+/* blog */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:44px}
+.filter-btn{border:1.5px solid #e3d3ab;background:#fff;border-radius:999px;padding:10px 22px;font-family:"Barlow",sans-serif;font-weight:600;color:var(--ink);transition:.3s}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.filter-btn.active{background:linear-gradient(135deg,var(--gold-2),var(--gold));border-color:var(--gold);color:#fff;box-shadow:0 10px 24px rgba(217,154,38,.35)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.blog-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 38px rgba(60,45,10,.1);display:flex;flex-direction:column;text-align:left;transition:transform .45s ease,box-shadow .45s ease;width:100%;cursor:pointer}
+.read-more-btn{background:none;border:0;padding:6px 0;font-family:"Barlow",sans-serif;font-weight:700;font-size:14px;color:var(--gold)}
+.read-more-btn:hover{text-decoration:underline}
+.blog-card:hover{transform:translateY(-9px);box-shadow:0 28px 55px rgba(60,45,10,.19)}
+.blog-cover{height:188px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;color:#fff;flex:none}
+.blog-cover::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:2px dashed rgba(255,255,255,.45);transition:transform .8s ease}
+.blog-card:hover .blog-cover::after{transform:rotate(50deg) scale(1.12)}
+.blog-cover .cov-ic{position:absolute;right:22px;top:20px;color:rgba(255,255,255,.92);transition:transform .5s ease}
+.blog-card:hover .cov-ic{transform:translateY(-5px) rotate(-6deg) scale(1.1)}
+.blog-cover .cov-cat{position:relative;z-index:1;font-family:"Barlow",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;background:rgba(0,0,0,.28);padding:6px 14px;border-radius:999px}
+.cov-1{background:linear-gradient(130deg,#3f3f3f,#8a6a1f)}
+.cov-2{background:linear-gradient(130deg,#5b5957,#d99a26)}
+.cov-3{background:linear-gradient(130deg,#6d5a2a,#3f3f3f)}
+.cov-4{background:linear-gradient(130deg,#8a6a1f,#e9b44c)}
+.cov-5{background:linear-gradient(130deg,#44403a,#a87c22)}
+.cov-6{background:linear-gradient(130deg,#57534c,#c98a1b)}
+.blog-body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.blog-body h3{font-size:22px;line-height:1.3;margin-bottom:12px}
+.blog-body p{margin:0 0 20px;font-size:16px;flex:1}
+.blog-meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#999;border-top:1px solid #f3ead2;padding-top:16px}
+.blog-meta .read-more{font-family:"Barlow",sans-serif;font-weight:700;color:var(--gold)}
+.blog-card:hover .read-more{text-decoration:underline}
+/* article */
+.article-wrap{max-width:800px;margin:0 auto}
+.back-btn{background:none;border:0;color:var(--gold);font-family:"Barlow",sans-serif;font-weight:700;font-size:16px;padding:10px 0;display:inline-flex;gap:8px;align-items:center;transition:.25s}
+.back-btn:hover{transform:translateX(-4px)}
+.article-head .cov-cat{display:inline-block;font-family:"Barlow",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--gold);background:var(--cream);padding:6px 16px;border-radius:999px;margin:18px 0}
+.article-head h1{font-size:clamp(32px,4.4vw,50px);font-weight:700;line-height:1.18}
+.article-head .a-meta{color:#999;font-size:15px;margin:18px 0 0;padding-bottom:28px;border-bottom:2px solid var(--gold-soft)}
+.article-body{font-size:18px;line-height:1.75;color:#4c4c4c;padding-top:10px}
+.article-body h3{font-size:25px;margin:38px 0 14px;color:var(--ink)}
+.article-body p{margin:0 0 18px}
+.article-body ul{margin:0 0 20px;padding-left:22px;display:grid;gap:9px}
+.article-body strong{color:var(--ink)}
+.article-cta{background:linear-gradient(135deg,#fbf0d7,#f6e7c6);border-radius:14px;padding:38px;margin-top:48px;text-align:center}
+.article-cta h3{font-size:26px;margin-bottom:10px}
+.article-cta p{margin:0 auto 24px;max-width:520px}
+/* contact + faq */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.office-card{background:#fffdf7;border:1px solid #f0e4c8;border-radius:14px;padding:32px;margin-bottom:22px;transition:transform .4s ease,box-shadow .4s ease}
+.office-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.office-card h3{color:var(--gold);font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.office-card .who-name{font-family:"Barlow",sans-serif;font-weight:700;color:var(--ink);font-size:20px}
+.office-card p{margin:2px 0;font-size:16px}
+.office-card a{color:#b97f14;font-weight:600;display:inline-block;padding:3px 0}
+.contact-form{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:42px 40px}
+.contact-form h2{font-size:30px;margin-bottom:8px}
+.contact-form>p{margin:0 0 28px}
+.faq{max-width:840px;margin:0 auto;display:grid;gap:14px}
+.faq-item{border:1px solid #eee0bd;border-radius:12px;background:#fff;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:20px 24px;font-family:"Barlow",sans-serif;font-weight:600;font-size:18px;color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center;transition:background .3s}
+.faq-q:hover{background:#fffaf0}
+.faq-q .chev{color:var(--gold);transition:transform .4s;flex:none}
+.faq-item.open .faq-q{color:var(--gold)}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.22,.85,.28,1)}
+.faq-a p{margin:0;padding:0 24px 24px;font-size:16.5px}
+/* cta band */
+.cta-band{background:radial-gradient(900px 460px at 50% -20%,#6d6d6d,#4c4c4c 70%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-band h2{color:#fff;font-size:clamp(30px,4vw,46px);font-weight:700;max-width:760px;margin:0 auto}
+.cta-band h2 .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold-2);font-size:1.2em}
+.cta-band p{max-width:600px;margin:20px auto 34px;color:#f2ede1;font-size:18px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.foot-links button{background:none;border:0;font:inherit;text-align:left;display:inline-flex;gap:10px;align-items:center;padding:7px 0;color:#ddd;transition:.25s;width:max-content;max-width:100%}
+.foot-links button:hover{color:var(--gold-2);transform:translateX(5px)}
+.foot-links button svg{color:var(--gold-2);flex:none}
 /* responsive */
 @media(max-width:1020px){
   .who,.ceo{grid-template-columns:1fr}
+  .values{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-detail{grid-template-columns:1fr;gap:34px}
+  .svc-detail .svc-art{order:2;min-height:280px}
+  .contact-grid{grid-template-columns:1fr}
+  .process{grid-template-columns:repeat(3,1fr);gap:36px 0}
+  .p-step::before{display:none}
   .strengths{grid-template-columns:repeat(2,1fr)}
   .pay-grid{grid-template-columns:1fr}
   .slide{min-height:0}
@@ -304,6 +454,12 @@ footer::after{right:-90px;bottom:10px}
   .emblem-zone{margin-top:26px}
   section{padding:64px 0}
   .vm{grid-template-columns:1fr}
+  .values,.blog-grid,.leaders{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr 1fr}
+  .page-hero{padding:64px 0 58px}
+  .t-card{padding:40px 26px 36px}
+  .contact-form{padding:34px 24px}
+  .svc-art{padding:30px 26px}
   .ceo{padding:36px 24px}
   .strengths{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr;gap:34px;padding:56px 24px 40px}
@@ -347,7 +503,11 @@ footer::after{right:-90px;bottom:10px}
     </a>
     <nav class="main" aria-label="Main">
       <button type="button" data-nav="home" class="active">Home</button>
+      <button type="button" data-nav="about">About Us</button>
+      <button type="button" data-nav="services">Services</button>
       <button type="button" data-nav="careers">Careers</button>
+      <button type="button" data-nav="blog">Blog</button>
+      <button type="button" data-nav="contact">Contact</button>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
   </div>
@@ -358,7 +518,11 @@ footer::after{right:-90px;bottom:10px}
   <button class="close" id="offClose" aria-label="Close menu">&times;</button>
   <nav>
     <button type="button" data-nav="home">Home</button>
+    <button type="button" data-nav="about">About Us</button>
+    <button type="button" data-nav="services">Services</button>
     <button type="button" data-nav="careers">Careers</button>
+    <button type="button" data-nav="blog">Blog</button>
+    <button type="button" data-nav="contact">Contact</button>
   </nav>
   <div class="off-contact">
     <b>Brindha S</b><br>Founder &amp; CEO<br>
@@ -524,6 +688,43 @@ footer::after{right:-90px;bottom:10px}
       <div class="strengths" id="strengths"></div>
     </div>
   </section>
+
+  <section class="testi" style="padding-top:84px">
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal="up">What People Say About Us</h2>
+      <p class="sec-sub" data-reveal="up">Employers who hire through Klarin, and professionals who found their next role with us.</p>
+      <div class="t-shell" id="testiShell" data-reveal="up">
+        <div class="t-viewport"><div class="t-track" id="testiTrack"></div></div>
+        <div class="t-nav">
+          <button class="t-arrow" type="button" id="testiPrev" aria-label="Previous testimonial">&#8592;</button>
+          <div class="t-dots" id="testiDots"></div>
+          <button class="t-arrow" type="button" id="testiNext" aria-label="Next testimonial">&#8594;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal="up">From Our Blog</h2>
+      <p class="sec-sub" data-reveal="up">Practical hiring, career and payroll insights from the Klarin team.</p>
+      <div class="blog-grid" id="homeBlog"></div>
+      <div style="text-align:center;margin-top:44px" data-reveal="up">
+        <button class="btn btn-gold" type="button" data-nav="blog">Read All Articles</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2 data-reveal="up">Looking to hire, or looking for your <span class="script">next role?</span></h2>
+      <p data-reveal="up" style="--d:.12s">Tell us what you need &mdash; the right candidate, a flexible contract team, or payroll handled end to end.</p>
+      <div class="cta-btns" data-reveal="up" style="--d:.24s">
+        <button class="btn btn-gold" type="button" data-nav="contact">Talk to Our Team</button>
+        <button class="btn btn-ghost" type="button" data-nav="careers">See Current Openings</button>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- ================= CAREERS ================= -->
@@ -560,6 +761,289 @@ footer::after{right:-90px;bottom:10px}
     </div>
   </section>
 </div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="view-about">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">About Klarin Technologies</p>
+      <h1 data-reveal="up" style="--d:.12s">Transparent hiring, <span class="script">people first</span></h1>
+      <p class="lead" data-reveal="up" style="--d:.24s">&ldquo;KLAR&rdquo; stands for transparent and clear in German and Swedish &mdash; and that is exactly how we work with every client and candidate.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap who">
+      <div>
+        <h2 class="sec-title left" data-reveal="left">Who We Are</h2>
+        <p>Klarin Technologies was established in 2023 as a startup firm to meet the quality staffing services needed by potential clients. Today we serve both service and product based IT &amp; Non-IT clients across India, the Middle East, the UK and the US.</p>
+        <p>We partner with organisations to help them find the right talent, build stronger teams and navigate their evolving business needs with confidence &mdash; through full-time employment, contractual placements and payroll management.</p>
+        <p>We are particularly passionate about enabling women to restart and grow their careers, while building a workplace culture based on trust, flexibility, inclusion and continuous learning.</p>
+        <div class="call-q">Call to ask any question<br><a class="call-num" href="tel:+919342543041">+91 93425 43041</a></div>
+      </div>
+      <div>
+        <div class="stats" data-reveal="right" style="grid-template-columns:1fr;gap:28px;border-radius:14px">
+          <div class="stat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg></div><div><b class="counter" data-count="243">0</b><small>Previous Openings</small></div></div>
+          <div class="stat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.7-3 3-4.5 6-4.5s5.3 1.5 6 4.5M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.4c1.8.7 2.9 2 3.3 4.1"/></svg></div><div><b class="counter" data-count="4485">0</b><small>Registered Candidates</small></div></div>
+          <div class="stat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></div><div><b>4</b><small>Regions Served &mdash; India, Middle East, UK &amp; US</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal="up">Our Core Values</h2>
+      <div class="values">
+        <article class="value-card" data-reveal="up"><h3>People</h3><p>People are our greatest strength. We build a good rapport with every candidate and every client we work with.</p></article>
+        <article class="value-card" data-reveal="up" style="--d:.12s"><h3>Purpose</h3><p>Knowledge is the greatest investment. We create meaningful opportunities for businesses and professionals alike.</p></article>
+        <article class="value-card" data-reveal="up" style="--d:.24s"><h3>Possibility</h3><p>We empower talent to restart, grow and flourish &mdash; turning potential into achievements.</p></article>
+        <article class="value-card" data-reveal="up" style="--d:.36s"><h3>Transparency</h3><p>True to our name, we offer transparent and reliable services with 100 percent dedication and clear communication.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal="up">How We Work</h2>
+      <div class="process">
+        <div class="p-step" data-reveal="up"><div class="num">1</div><h3>Understand</h3><p>We learn your requirements, values and systems before sourcing begins.</p></div>
+        <div class="p-step" data-reveal="up" style="--d:.12s"><div class="num">2</div><h3>Source</h3><p>Our database and networking skills find the best resource in the market.</p></div>
+        <div class="p-step" data-reveal="up" style="--d:.24s"><div class="num">3</div><h3>Screen</h3><p>We do the initial screening so only the perfect fit reaches your team.</p></div>
+        <div class="p-step" data-reveal="up" style="--d:.36s"><div class="num">4</div><h3>Place</h3><p>Interviews, offer and joining &mdash; coordinated to your deadlines.</p></div>
+        <div class="p-step" data-reveal="up" style="--d:.48s"><div class="num">5</div><h3>Support</h3><p>We stay in touch after joining, for candidates and clients alike.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal="up">Meet Our Leadership</h2>
+      <div class="leaders">
+        <article class="leader" data-reveal="left">
+          <div class="monogram" aria-hidden="true"><span>BW</span></div>
+          <h3>Brindha William</h3>
+          <p class="role">Founder &amp; Chief Executive Officer</p>
+          <p>Brindha founded Klarin Technologies with a simple vision &mdash; a technology and talent solutions company built on People, Purpose and Possibility, with a special commitment to helping women restart and grow their careers.</p>
+          <a href="mailto:brindha@klarin.in">brindha@klarin.in</a>
+        </article>
+        <article class="leader" data-reveal="right">
+          <div class="monogram" aria-hidden="true"><span>MT</span></div>
+          <h3>Meenatchi T</h3>
+          <p class="role">Co-Founder &amp; Chief Operating Officer</p>
+          <p>Meenatchi leads operations from our Trichy office, making sure every search runs to deadline and every candidate and client is kept clearly informed at each step.</p>
+          <a href="tel:+916369978646">+91 63699 78646</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2 data-reveal="up">Together, let us build a future where talent meets <span class="script">opportunity</span></h2>
+      <p data-reveal="up" style="--d:.12s">Whether you are hiring your next team member or planning your next career move, we would love to hear from you.</p>
+      <div class="cta-btns" data-reveal="up" style="--d:.24s">
+        <button class="btn btn-gold" type="button" data-nav="contact">Contact Us</button>
+        <button class="btn btn-ghost" type="button" data-nav="services">Explore Services</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<div class="view" id="view-services">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">Our Services</p>
+      <h1 data-reveal="up" style="--d:.12s">Recruitment &amp; payroll, <span class="script">handled end to end</span></h1>
+      <p class="lead" data-reveal="up" style="--d:.24s">Strong knowledge of handling recruitment at all levels and positions &mdash; meeting client deadlines with the right candidates, for a win&ndash;win situation.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:36px;padding-bottom:36px">
+    <div class="wrap">
+      <article class="svc-detail">
+        <div data-reveal="left">
+          <p class="kicker">Service 01</p>
+          <h2>Full-Time <em>Employment</em></h2>
+          <p>Connecting the right talent with the right opportunity. We understand your requirement and your company&rsquo;s values first, then source, screen and present only candidates who genuinely fit &mdash; so your team&rsquo;s time is never spent on non-proficient profiles.</p>
+          <ul class="tick-list">
+            <li>Talent sourcing from our database and network</li>
+            <li>Initial screening for skills, fit and joining intent</li>
+            <li>Interview coordination through to offer and joining</li>
+            <li>Follow-up after joining to support career growth</li>
+          </ul>
+        </div>
+        <div class="svc-art" data-reveal="right">
+          <div class="big-ic"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg></div>
+          <h3>Permanent hires that stay</h3>
+          <p>From junior roles to senior leadership, across IT and Non-IT.</p>
+        </div>
+      </article>
+
+      <article class="svc-detail">
+        <div class="svc-art" data-reveal="left">
+          <div class="big-ic"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.7-3 3-4.5 6-4.5s5.3 1.5 6 4.5M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.4c1.8.7 2.9 2 3.3 4.1"/></svg></div>
+          <h3>Flexible talent, ready to join</h3>
+          <p>Screened, skilled professionals for project-based needs.</p>
+        </div>
+        <div data-reveal="right">
+          <p class="kicker">Service 02</p>
+          <h2>Contractual <em>Placements</em></h2>
+          <p>Flexible talent, ready when your project needs it. When timelines are tight or headcount is fixed, our contract professionals step in screened, skilled and set to join &mdash; without the long-term commitment.</p>
+          <ul class="tick-list">
+            <li>Quick turnaround on urgent requirements</li>
+            <li>Screened profiles matched to your exact skill needs</li>
+            <li>Support through the contract period</li>
+            <li>Option to convert the right person to a permanent role</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-detail">
+        <div data-reveal="left">
+          <p class="kicker">Service 03</p>
+          <h2>Payroll <em>Management</em></h2>
+          <p>Accurate payroll. Seamless compliance. Peace of mind. We manage the monthly payroll cycle and statutory obligations so your team is paid correctly and on time, every time.</p>
+          <ul class="tick-list">
+            <li>Accurate monthly payroll processing and disbursement</li>
+            <li>Statutory compliance &mdash; PF, ESI, TDS and Professional Tax</li>
+            <li>Confidential handling of employee and salary data</li>
+            <li>Timely support for employee payroll queries</li>
+          </ul>
+        </div>
+        <div class="svc-art" data-reveal="right">
+          <div class="big-ic"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="m14 6 4-3 3 3"/></svg></div>
+          <h3>Paid right, paid on time</h3>
+          <p>Compliance handled, so you can focus on growing the business.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding-top:36px">
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal="up">Roles We Recruit For</h2>
+      <p class="sec-sub" data-reveal="up">Serving service and product based IT &amp; Non-IT clients across India, the Middle East, the UK and the US.</p>
+      <div class="chips" data-reveal="up">
+        <span class="chip">Software Development</span><span class="chip">.NET &amp; Full Stack</span><span class="chip">Network Engineering</span><span class="chip">Telecom / ICT Project Management</span><span class="chip">Life Sciences &amp; Clinical Systems</span><span class="chip">Audit &amp; Finance</span><span class="chip">Business Development</span><span class="chip">Logistics &amp; Supply Chain</span><span class="chip">Cloud &amp; Infrastructure</span><span class="chip">HR &amp; Operations</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2 data-reveal="up">Have a position to fill? <span class="script">Let&rsquo;s talk</span></h2>
+      <p data-reveal="up" style="--d:.12s">Share your requirement and we will come back with screened profiles that fit &mdash; not a pile of resumes.</p>
+      <div class="cta-btns" data-reveal="up" style="--d:.24s">
+        <button class="btn btn-gold" type="button" data-nav="contact">Send a Requirement</button>
+        <a class="btn btn-ghost" href="tel:+919342543041">Call +91 93425 43041</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BLOG ================= -->
+<div class="view" id="view-blog">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">Klarin Blog</p>
+      <h1 data-reveal="up" style="--d:.12s">Insights on hiring, careers <span class="script">&amp; payroll</span></h1>
+      <p class="lead" data-reveal="up" style="--d:.24s">Practical guidance for employers building teams and professionals building careers.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="filters" id="blogFilters" data-reveal="up"></div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ARTICLE ================= -->
+<div class="view" id="view-article">
+  <section style="padding-top:52px">
+    <div class="wrap article-wrap">
+      <button class="back-btn" type="button" data-nav="blog">&#8592; Back to all articles</button>
+      <div class="article-head" id="articleHead"></div>
+      <div class="article-body" id="articleBody"></div>
+      <div class="article-cta">
+        <h3>Need help hiring &mdash; or finding your next role?</h3>
+        <p>Our team works with employers and candidates across India, the Middle East, the UK and the US.</p>
+        <div class="cta-btns">
+          <button class="btn btn-gold" type="button" data-nav="contact">Talk to Our Team</button>
+          <button class="btn" type="button" data-nav="careers" style="background:#fff;color:#333;border-color:#e3d3ab">See Current Openings</button>
+        </div>
+      </div>
+      <h2 class="sec-title left" style="margin-top:64px">Keep Reading</h2>
+      <div class="blog-grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view" id="view-contact">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="up">Contact Us</p>
+      <h1 data-reveal="up" style="--d:.12s">Let&rsquo;s start a <span class="script">conversation</span></h1>
+      <p class="lead" data-reveal="up" style="--d:.24s">Hiring for your team, looking for your next role, or need payroll handled? Drop us a note &mdash; we love helping.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap contact-grid">
+      <div>
+        <article class="office-card" data-reveal="left">
+          <h3>Registered Office</h3>
+          <p class="who-name">Brindha S</p>
+          <p>Founder &amp; CEO</p>
+          <p style="margin-top:12px">Sengottai, Tenkasi.<br>Tamilnadu - 627 809</p>
+          <a href="tel:+919342543041">+91 93425 43041</a><br>
+          <a href="mailto:brindha@klarin.in">brindha@klarin.in</a>
+        </article>
+        <article class="office-card" data-reveal="left" style="--d:.14s">
+          <h3>Office</h3>
+          <p class="who-name">Meenatchi T</p>
+          <p>Co-Founder &amp; COO</p>
+          <p style="margin-top:12px">Reddiyar Thottam,<br>Valavanthankottai,<br>Trichy - 620015</p>
+          <a href="tel:+916369978646">+91 63699 78646</a>
+        </article>
+        <div data-reveal="left" style="--d:.28s;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-gold" href="https://api.whatsapp.com/send?phone=919342543041&amp;forceIntent=true&amp;load=loadInIOSExternalSafari" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a class="btn" href="https://maps.app.goo.gl/bnp2oAqUJbEM5mcZ6?g_st=awb" target="_blank" rel="noopener" style="background:#fff;color:#333;border-color:#e3d3ab">Find Us on Maps</a>
+        </div>
+      </div>
+
+      <div class="contact-form" data-reveal="right">
+        <h2>Send an Enquiry</h2>
+        <p>Tell us a little about what you need and we will get back to you.</p>
+        <form id="contactForm">
+          <div class="f2">
+            <div class="field"><label for="cName">Your Name*</label><input id="cName" required autocomplete="name"></div>
+            <div class="field"><label for="cEmail">Email Address*</label><input id="cEmail" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="f2">
+            <div class="field"><label for="cPhone">Contact Number</label><input id="cPhone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="cType">I am a*</label>
+              <select id="cType" required><option value="">Select</option><option>Employer looking to hire</option><option>Candidate looking for a job</option><option>Looking for payroll services</option><option>Other enquiry</option></select></div>
+          </div>
+          <div class="field"><label for="cSubject">Subject*</label><input id="cSubject" required placeholder="e.g. Hiring a Senior .NET Developer in Chennai"></div>
+          <div class="field"><label for="cMsg">Your Message*</label><textarea id="cMsg" required placeholder="Share the role, skills, location and timeline &mdash; or tell us about the opportunity you are looking for."></textarea></div>
+          <button class="btn btn-gold" type="submit" style="border-radius:9px">Send Enquiry</button>
+          <p class="form-note">Send opens your email app addressed to brindha@klarin.in with your enquiry filled in.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title" data-reveal="up">Frequently Asked Questions</h2>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer>
@@ -568,6 +1052,10 @@ footer::after{right:-90px;bottom:10px}
       <a href="https://maps.app.goo.gl/bnp2oAqUJbEM5mcZ6?g_st=awb" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>Location</a>
       <a href="https://www.google.com/maps/place/Klarin+Technologies/@10.7674199,78.8247679,17z/data=!4m8!3m7!1s0x3baa8d752818da67:0xf80b7d97de3dbccb!8m2!3d10.7674199!4d78.8247679!9m1!1b1!16s%2Fg%2F11xm0s17pj!17m2!4m1!1e3!18m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MDgxMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Google Reviews</a>
       <a href="https://www.linkedin.com/company/klarin-technologies/" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9.5 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4z"/></svg>Linkedin</a>
+      <button type="button" data-nav="about"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.7-3 3-4.5 6-4.5s5.3 1.5 6 4.5M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.4c1.8.7 2.9 2 3.3 4.1"/></svg>About Us</button>
+      <button type="button" data-nav="services"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg>Services</button>
+      <button type="button" data-nav="blog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Blog</button>
+      <button type="button" data-nav="contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</button>
     </div>
     <div class="foot-col">
       <h4><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Registered Office</h4>
@@ -663,19 +1151,35 @@ function onScroll(){
 window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); });
 
-/* View switching Home / Careers */
-var views = {home: document.getElementById("view-home"), careers: document.getElementById("view-careers")};
+/* View switching: Home / About / Services / Careers / Blog / Article / Contact */
+var views = {};
+["home","about","services","careers","blog","article","contact"].forEach(function(k){
+  views[k] = document.getElementById("view-" + k);
+});
+var TITLES = {
+  home: "Klarin Technologies - Recruitment Partner",
+  about: "About Us - Klarin Technologies",
+  services: "Services - Klarin Technologies",
+  careers: "Careers - Klarin Technologies",
+  blog: "Blog - Klarin Technologies",
+  article: "Blog - Klarin Technologies",
+  contact: "Contact Us - Klarin Technologies"
+};
 function showView(name, push){
+  if (!views[name]) name = "home";
   Object.keys(views).forEach(function(k){ views[k].classList.toggle("on", k === name); });
-  document.querySelectorAll("nav.main button").forEach(function(b){ b.classList.toggle("active", b.dataset.nav === name); });
-  document.title = name === "careers" ? "Careers - Klarin Technologies" : "Klarin Technologies - Recruitment Partner";
+  var navName = name === "article" ? "blog" : name;
+  document.querySelectorAll("nav.main button").forEach(function(b){ b.classList.toggle("active", b.dataset.nav === navName); });
+  document.title = TITLES[name] || TITLES.home;
   if (push !== false) { try { history.replaceState(null, "", "#" + name); } catch(e){} }
   window.scrollTo({top:0, behavior:"auto"});
   requestAnimationFrame(observeReveals); if (typeof revealFallback === "function") revealFallback();
-  if (name === "home") layoutCarousel();
+  if (name === "home" && typeof layoutCarousel === "function") layoutCarousel();
 }
-document.querySelectorAll("[data-nav]").forEach(function(el){
-  el.addEventListener("click", function(e){ e.preventDefault(); closeOff(); showView(el.dataset.nav); });
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest("[data-nav]") : null;
+  if (!el) return;
+  e.preventDefault(); closeOff(); showView(el.dataset.nav);
 });
 
 /* Offcanvas */
@@ -877,8 +1381,259 @@ document.getElementById("applyForm").addEventListener("submit", function(e){
   closeModal();
 });
 
+/* ---------- Testimonials slider ---------- */
+var TESTIMONIALS = [
+  {q:"Klarin understood our requirement before sending a single profile. Every candidate they shared was screened and relevant, so our panel spent time interviewing people who could actually do the job.", name:"HR Manager", role:"IT Services Client, Chennai", ini:"HR"},
+  {q:"We needed contract engineers at short notice for a project deadline. The team turned it around quickly with screened profiles, and the professionals who joined were ready from day one.", name:"Operations Head", role:"Telecom / ICT Client, UAE", ini:"OH"},
+  {q:"After a career break, I was nervous about returning to work. Klarin believed in my skills, prepared me for interviews and placed me in a role where I could grow again. I am truly grateful.", name:"Placed Candidate", role:"Returned to work after a career break", ini:"PC"},
+  {q:"Payroll used to take our small team days every month. With Klarin handling processing and statutory compliance, salaries go out accurately and on time, and we finally have peace of mind.", name:"Finance Manager", role:"Payroll Client", ini:"FM"},
+  {q:"What I appreciated most was the transparency. Clear updates at every stage, honest feedback after interviews, and support even after I joined. It never felt like just another placement.", name:"Senior Developer", role:"Placed through Klarin, Chennai", ini:"SD"},
+  {q:"Meeting deadlines with the right candidates is rare in recruitment. Klarin has done it for us across multiple roles &mdash; that is why they are our first call when a position opens.", name:"Business Head", role:"Logistics Client, Trichy &amp; Chennai", ini:"BH"}
+];
+var tTrack = document.getElementById("testiTrack"), tDots = document.getElementById("testiDots"),
+    tIndex = 0, tTimer = null;
+tTrack.innerHTML = TESTIMONIALS.map(function(t){
+  return '<div class="t-slide"><div class="t-card"><span class="qmark">&ldquo;</span>' +
+    '<blockquote>' + t.q + '</blockquote>' +
+    '<div class="t-who"><span class="t-ava" aria-hidden="true">' + t.ini + '</span>' +
+    '<span><b>' + t.name + '</b><small>' + t.role + '</small></span></div></div></div>';
+}).join("");
+TESTIMONIALS.forEach(function(_, idx){
+  var b = document.createElement("button");
+  b.type = "button"; b.setAttribute("aria-label", "Go to testimonial " + (idx + 1));
+  b.innerHTML = "<i></i>";
+  b.addEventListener("click", function(){ tGo(idx); tRestart(); });
+  tDots.appendChild(b);
+});
+function tGo(idx){
+  tIndex = (idx + TESTIMONIALS.length) % TESTIMONIALS.length;
+  tTrack.style.transform = "translateX(-" + (tIndex * 100) + "%)";
+  Array.prototype.forEach.call(tDots.children, function(d, i){ d.classList.toggle("active", i === tIndex); });
+}
+function tRestart(){
+  clearInterval(tTimer);
+  if (!reduced) tTimer = setInterval(function(){ tGo(tIndex + 1); }, 5200);
+}
+document.getElementById("testiPrev").addEventListener("click", function(){ tGo(tIndex - 1); tRestart(); });
+document.getElementById("testiNext").addEventListener("click", function(){ tGo(tIndex + 1); tRestart(); });
+var tShell = document.getElementById("testiShell");
+tShell.addEventListener("mouseenter", function(){ clearInterval(tTimer); });
+tShell.addEventListener("mouseleave", tRestart);
+var tStartX = null;
+tTrack.addEventListener("pointerdown", function(e){ tStartX = e.clientX; });
+tTrack.addEventListener("pointerup", function(e){
+  if (tStartX === null) return;
+  var dx = e.clientX - tStartX; tStartX = null;
+  if (Math.abs(dx) > 45) { tGo(tIndex + (dx < 0 ? 1 : -1)); tRestart(); }
+});
+tGo(0); tRestart();
+
+/* ---------- Blog ---------- */
+var BLOG_ICONS = {
+  doc:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>',
+  scale:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 21h14M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.5 3.5 0 0 0 5 0L5 6Zm14 0-2.5 6a3.5 3.5 0 0 0 5 0L19 6Z"/></svg>',
+  resume:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>',
+  grow:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-6-7-6 0 4.5 2.5 7 7 6Zm0 0c0-3.5 2.5-6 7-6 0 4.5-2.5 7-7 6Z"/></svg>',
+  payroll:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 9.5h.01M17.5 15.5h.01"/></svg>',
+  globe:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg>'
+};
+var POSTS = [
+{ id:"job-description", cat:"Hiring", cover:"cov-1", icon:"doc", read:"4 min read",
+  title:"How to Write a Job Description That Attracts the Right Candidates",
+  excerpt:"A vague job description brings a pile of irrelevant resumes. A clear one brings the right people. Here is what to include &mdash; and what to leave out.",
+  body:`<p>Most hiring delays start before the first resume arrives. When a job description is vague, copied from an old template, or loaded with every skill imaginable, the wrong candidates apply and the right ones scroll past. A good job description is a filter and an invitation at the same time.</p>
+  <h3>Start with the outcome, not the task list</h3>
+  <p>Before listing responsibilities, answer one question: <strong>what will success look like in this role after six months?</strong> A developer who must stabilise a legacy application needs a different profile from one who must build a new product. When the outcome is clear, the skills you truly need become obvious.</p>
+  <h3>Separate must-haves from nice-to-haves</h3>
+  <p>Long skill lists quietly reject good candidates &mdash; especially women returning to work, who tend to apply only when they match nearly every requirement. Mark the three to five skills that are genuinely essential, and list the rest as good to have. You will widen your pool without lowering your bar.</p>
+  <h3>Be specific about the practical details</h3>
+  <ul><li><strong>Location and work mode</strong> &mdash; onsite, hybrid or remote, and the city.</li>
+  <li><strong>Experience range</strong> that reflects the actual seniority of the work.</li>
+  <li><strong>Notice period expectations</strong>, especially if the joining is urgent.</li>
+  <li><strong>Employment type</strong> &mdash; full-time or contract, and the contract duration if applicable.</li></ul>
+  <p>Candidates make decisions on these details. Hiding them does not create more applicants; it creates dropouts later, when the mismatch finally surfaces.</p>
+  <h3>Say what the candidate gets</h3>
+  <p>Strong candidates have choices. A few honest lines about the team, the learning on offer, and where the role can grow will do more for your response rate than a paragraph of company history.</p>
+  <h3>Keep it readable</h3>
+  <p>Short paragraphs, clear headings, no internal jargon. If a candidate cannot understand the role in two minutes, they will not apply &mdash; and the ones who do apply will not have understood it either.</p>
+  <p>At Klarin, understanding the requirement before sourcing is the first step of every search. A clear job description is where that understanding begins.</p>` },
+{ id:"contract-vs-fulltime", cat:"Hiring", cover:"cov-2", icon:"scale", read:"4 min read",
+  title:"Contract vs Full-Time Hiring: Which Is Right for Your Team?",
+  excerpt:"Project deadline, fixed headcount, uncertain workload? The right hiring model depends on the work &mdash; here is how to decide.",
+  body:`<p>Every growing team faces the same question: hire permanently, or bring in contract talent? Both models work &mdash; but they solve different problems. Choosing well saves money, time and team morale.</p>
+  <h3>Choose full-time when the work is core and ongoing</h3>
+  <p>If the role sits at the heart of your product or operations and the workload is steady, a permanent hire builds knowledge, culture and continuity. Full-time employees grow with the company, mentor others and carry institutional memory that no handover document can replace.</p>
+  <h3>Choose contract when speed or flexibility matters most</h3>
+  <ul><li><strong>Project-based work</strong> with a defined end date or deliverable.</li>
+  <li><strong>Urgent backfills</strong> while a permanent search runs in parallel.</li>
+  <li><strong>Specialist skills</strong> needed for a short, intense phase &mdash; a migration, an audit, a launch.</li>
+  <li><strong>Fixed headcount</strong> where the work is real but the approval is not.</li></ul>
+  <p>Contract professionals arrive screened and ready to contribute, without the long-term commitment. And when a contract professional turns out to be a perfect fit, many clients convert the role to permanent &mdash; a working interview that de-risks the hire completely.</p>
+  <h3>Watch out for the hidden costs of waiting</h3>
+  <p>The most expensive option is often the empty chair. A delayed project, an overloaded team and missed client deadlines cost far more than either hiring model. If a permanent search will take eight weeks and the work cannot wait, contract cover keeps delivery on track.</p>
+  <h3>A simple rule of thumb</h3>
+  <p>If you will still need this role, in roughly this shape, a year from now &mdash; hire full-time. If the need is intense but temporary, or genuinely uncertain &mdash; start with contract. Klarin supports both models, and we are happy to help you weigh the trade-offs for a specific role.</p>` },
+{ id:"resume-mistakes", cat:"Careers", cover:"cov-3", icon:"resume", read:"3 min read",
+  title:"5 Resume Mistakes That Cost Good Candidates the Interview",
+  excerpt:"Recruiters spend seconds on the first scan. These five common mistakes quietly push strong profiles to the bottom of the pile.",
+  body:`<p>A resume does not need to be beautiful. It needs to be clear, honest and easy to scan. After screening thousands of profiles, these are the mistakes we see most often &mdash; and every one of them is easy to fix.</p>
+  <h3>1. A skills list with no evidence</h3>
+  <p>Listing twenty technologies tells a recruiter nothing about depth. For each key skill, add where you used it and what you built. &ldquo;React &mdash; built the customer dashboard used by 40+ clients&rdquo; beats a bare keyword every time.</p>
+  <h3>2. Responsibilities instead of results</h3>
+  <p>&ldquo;Responsible for payroll processing&rdquo; describes a job. &ldquo;Processed monthly payroll for 350 employees with 100% on-time disbursement&rdquo; describes your value. Wherever you can, add numbers: team size, timelines, savings, growth.</p>
+  <h3>3. Hiding the practical details</h3>
+  <p>Current location, total experience, notice period and willingness to relocate decide whether a profile moves forward. Put them where a recruiter can find them in seconds &mdash; not buried on page three.</p>
+  <h3>4. One resume for every job</h3>
+  <p>Sending the identical resume everywhere signals that you want any job, not this job. Mirror the language of the job description for the skills you genuinely have, and move the most relevant experience to the top.</p>
+  <h3>5. Errors in the basics</h3>
+  <p>A wrong phone number, a broken email, spelling mistakes in your own job title &mdash; small errors raise big doubts about attention to detail. Read the final version once, slowly, before you send it.</p>
+  <p>Your resume is not your life story. It is an invitation to a conversation. Make it easy for the reader to say yes.</p>` },
+{ id:"returning-to-work", cat:"Careers", cover:"cov-4", icon:"grow", read:"4 min read",
+  title:"Returning to Work After a Career Break: A Practical Guide",
+  excerpt:"A break for family or personal reasons does not erase your skills. Here is how to restart with confidence &mdash; a cause close to our heart at Klarin.",
+  body:`<p>At Klarin Technologies, enabling women to restart and grow their careers is one of our deepest commitments. A career break &mdash; for children, family, health or any reason &mdash; does not erase the professional you were. It pauses the timeline; it does not reset it to zero.</p>
+  <h3>Start by naming your skills, not your gap</h3>
+  <p>List what you did well before the break and what you have done since &mdash; managing a household budget, volunteering, freelancing, online courses. Many of these are real, transferable skills: coordination, negotiation, planning, patience under pressure. Your story is continuity, not absence.</p>
+  <h3>Refresh one skill, visibly</h3>
+  <p>You do not need to relearn everything. Pick the one tool or concept your field has moved to &mdash; a current framework, a spreadsheet skill, a certification &mdash; and complete something concrete. A finished course or a small project gives interviewers a present-tense talking point.</p>
+  <h3>Be honest and brief about the break</h3>
+  <p>One confident line is enough: &ldquo;I took a break to care for my family, and I am now ready to return full-time.&rdquo; Employers respect clarity. Apologising at length, or hiding the break, creates the very doubt you are trying to avoid.</p>
+  <h3>Consider a contract or flexible start</h3>
+  <p>A contract role can be an excellent re-entry point: it rebuilds recent experience, proves current capability, and often converts to a permanent position. Flexible and hybrid roles have also widened the door considerably.</p>
+  <h3>Lean on people who believe in the restart</h3>
+  <p>Reconnect with former colleagues, join professional communities, and work with recruiters who will present your full story &mdash; not just the gap. The future belongs to those willing to learn, adapt and dream bigger. That includes you.</p>` },
+{ id:"payroll-compliance", cat:"Payroll & Compliance", cover:"cov-5", icon:"payroll", read:"4 min read",
+  title:"Payroll Compliance Checklist: PF, ESI, TDS and Professional Tax",
+  excerpt:"Paying salaries is only half of payroll. The other half is statutory compliance &mdash; here is the monthly checklist every employer should run.",
+  body:`<p>Payroll looks simple from the outside: calculate, transfer, done. In practice, every salary run carries statutory obligations, and small misses compound into notices, penalties and unhappy employees. This is the checklist our payroll team works through every month.</p>
+  <h3>Provident Fund (PF)</h3>
+  <p>Confirm that eligible employees are enrolled, contributions are calculated on the correct wage components, and both employee and employer shares are deposited and filed on time. New joiners and exits are where PF errors most often begin.</p>
+  <h3>Employee State Insurance (ESI)</h3>
+  <p>Check eligibility against current wage limits, ensure contributions are deducted and deposited correctly, and keep employee records updated so benefits are never denied over a paperwork lapse.</p>
+  <h3>Tax Deducted at Source (TDS)</h3>
+  <p>Salary TDS depends on each employee&rsquo;s declarations and proofs. Collect declarations early in the year, verify proofs before the final quarter, deduct accurately each month, and file returns on schedule so employees see correct credits in their tax records.</p>
+  <h3>Professional Tax</h3>
+  <p>Professional tax rules vary by state, including slabs and filing frequency. If your team spans locations &mdash; as many of our clients&rsquo; teams do &mdash; each state&rsquo;s requirement must be tracked separately.</p>
+  <h3>The habits that prevent problems</h3>
+  <ul><li>Freeze attendance and variable inputs on a fixed monthly date.</li>
+  <li>Reconcile the payroll register against bank disbursement every cycle.</li>
+  <li>Keep joiner, exit and salary-revision records audit-ready.</li>
+  <li>Guard employee and salary data with strict confidentiality.</li></ul>
+  <p>Accurate payroll, seamless compliance and peace of mind &mdash; that is what a managed payroll service should deliver. If your team is spending days on this every month, it may be time to hand it over.</p>` },
+{ id:"hiring-across-regions", cat:"Workplace", cover:"cov-6", icon:"globe", read:"4 min read",
+  title:"Hiring Across India, the Middle East, UK and US: What Changes?",
+  excerpt:"The best candidate is not always in your city. Cross-region hiring opens the pool &mdash; and adds a few things to get right.",
+  body:`<p>Klarin serves clients across India, the Middle East, the UK and the US, and one lesson repeats everywhere: widening the search geography dramatically improves the quality of the shortlist. But hiring across regions works best when a few practicalities are handled early.</p>
+  <h3>Time zones are a design choice, not an afterthought</h3>
+  <p>Decide upfront how much overlap the role truly needs. A support or project role may need shared hours with the client; a development role may thrive with a few overlap hours and clear async updates. Put the expectation in the job description, not in a surprise after joining.</p>
+  <h3>Communication style differs &mdash; screen for it</h3>
+  <p>Technical skill travels well; communication habits vary. For client-facing roles in the Middle East, UK or US, screen explicitly for written clarity, meeting discipline and stakeholder handling &mdash; the skills that decide whether a technically strong hire succeeds.</p>
+  <h3>Notice periods and joining timelines vary</h3>
+  <p>Notice periods, documentation and relocation needs differ by market. Building these into the hiring plan from day one prevents the classic failure: a perfect candidate, lost to a timeline nobody checked.</p>
+  <h3>Payroll and compliance follow the employee</h3>
+  <p>Wherever the employee sits, local statutory obligations follow. A payroll partner who understands the requirements keeps cross-region teams compliant without burdening your core team.</p>
+  <h3>The opportunity is worth it</h3>
+  <p>Roles that sit open for months in one city often fill in weeks when the search widens. With clear expectations and the right screening, geography becomes an advantage &mdash; for employers and for professionals ready to grow beyond their home market.</p>` }
+];
+var blogGrid = document.getElementById("blogGrid"), homeBlog = document.getElementById("homeBlog"),
+    filtersBox = document.getElementById("blogFilters");
+function blogCard(post, idx){
+  return '<article class="blog-card" data-post="' + post.id + '" data-reveal="up" style="--d:' + (idx % 3) * 0.12 + 's">' +
+    '<div class="blog-cover ' + post.cover + '"><span class="cov-ic">' + BLOG_ICONS[post.icon] + '</span>' +
+    '<span class="cov-cat">' + post.cat + '</span></div>' +
+    '<div class="blog-body"><h3>' + post.title + '</h3><p>' + post.excerpt + '</p>' +
+    '<div class="blog-meta"><span>' + post.read + '</span><button type="button" class="read-more-btn" data-post="' + post.id + '">Read Article &#8594;</button></div></div></article>';
+}
+function renderBlog(filter){
+  var list = POSTS.filter(function(p){ return !filter || filter === "All" || p.cat === filter; });
+  blogGrid.innerHTML = list.map(blogCard).join("");
+  observeReveals(); revealCheck();
+}
+var CATS = ["All"].concat(POSTS.map(function(p){ return p.cat; }).filter(function(c, i, a){ return a.indexOf(c) === i; }));
+filtersBox.innerHTML = CATS.map(function(c, i){
+  return '<button type="button" class="filter-btn' + (i === 0 ? " active" : "") + '" data-filter="' + c + '">' + c + '</button>';
+}).join("");
+filtersBox.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-filter]") : null;
+  if (!btn) return;
+  filtersBox.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.toggle("active", b === btn); });
+  renderBlog(btn.dataset.filter);
+});
+renderBlog("All");
+homeBlog.innerHTML = POSTS.slice(0, 3).map(blogCard).join("");
+observeReveals();
+
+function openPost(id){
+  var post = POSTS.filter(function(p){ return p.id === id; })[0];
+  if (!post) return;
+  document.getElementById("articleHead").innerHTML =
+    '<span class="cov-cat">' + post.cat + '</span><h1>' + post.title + '</h1>' +
+    '<p class="a-meta">By the Klarin Technologies team &middot; ' + post.read + '</p>';
+  document.getElementById("articleBody").innerHTML = post.body;
+  var related = POSTS.filter(function(p){ return p.id !== id; }).slice(0, 3);
+  document.getElementById("relatedGrid").innerHTML = related.map(blogCard).join("");
+  document.title = post.title + " - Klarin Technologies Blog";
+  showView("article");
+  document.title = post.title + " - Klarin Technologies Blog";
+  observeReveals(); revealCheck();
+}
+document.addEventListener("click", function(e){
+  var card = e.target.closest ? e.target.closest("[data-post]") : null;
+  if (card) openPost(card.dataset.post);
+});
+
+/* ---------- FAQ ---------- */
+var FAQS = [
+  {q:"How does Klarin help employers hire?", a:"We start by understanding your requirement, your company values and systems. Then we source from our database and network, screen candidates for skills and fit, and present only profiles worth your interview time &mdash; coordinating through offer and joining."},
+  {q:"Which locations and industries do you serve?", a:"We serve service and product based IT &amp; Non-IT clients across India, the Middle East, the UK and the US &mdash; including software development, telecom/ICT, network engineering, life sciences, audit and finance, logistics and business development roles."},
+  {q:"I am looking for a job. How do I apply?", a:"Visit our Careers page to see current openings and apply for a specific role, or submit your resume there and our team will match you to suitable opportunities. You can also reach us on WhatsApp at +91 93425 43041."},
+  {q:"Do you support women returning to work after a career break?", a:"Yes &mdash; enabling women to restart and grow their careers is a core commitment at Klarin. We present your full story to employers, help you prepare for interviews, and look for roles with the flexibility and growth you need."},
+  {q:"What does your payroll management service cover?", a:"Monthly payroll processing and disbursement, statutory compliance including PF, ESI, TDS and Professional Tax, confidential handling of employee data, and timely support for payroll queries &mdash; so your team is paid accurately and on time."},
+  {q:"Can you help with urgent or contract hiring?", a:"Yes. Our contractual placements give you screened, skilled professionals ready to join for project-based or urgent needs, with the option to convert the right person to a permanent role."}
+];
+var faqList = document.getElementById("faqList");
+faqList.innerHTML = FAQS.map(function(f, idx){
+  return '<div class="faq-item" data-reveal="up" style="--d:' + Math.min(idx, 4) * 0.08 + 's">' +
+    '<button type="button" class="faq-q" aria-expanded="false">' + f.q + '<span class="chev">&#9662;</span></button>' +
+    '<div class="faq-a"><p>' + f.a + '</p></div></div>';
+}).join("");
+observeReveals();
+faqList.querySelectorAll(".faq-item").forEach(function(item){
+  var btn = item.querySelector(".faq-q"), panel = item.querySelector(".faq-a");
+  btn.addEventListener("click", function(){
+    var open = item.classList.contains("open");
+    faqList.querySelectorAll(".faq-item.open").forEach(function(o){
+      o.classList.remove("open");
+      o.querySelector(".faq-a").style.maxHeight = "0px";
+      o.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+    });
+    if (!open) {
+      item.classList.add("open");
+      panel.style.maxHeight = panel.scrollHeight + "px";
+      btn.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+/* ---------- Contact form ---------- */
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = function(id){ return document.getElementById(id).value.trim(); };
+  var subject = "Website Enquiry - " + v("cSubject");
+  var body = [
+    "Name: " + v("cName"),
+    "Email: " + v("cEmail"),
+    "Contact number: " + (v("cPhone") || "-"),
+    "I am a: " + v("cType"),
+    "",
+    v("cMsg")
+  ].join("\n");
+  window.location.href = "mailto:brindha@klarin.in?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+});
+
 /* Deep link */
-if (location.hash === "#careers") showView("careers", false);
+var startView = (location.hash || "").replace("#", "");
+if (views[startView] && startView !== "article") showView(startView, false);
 })();
 </script>
 </body>
